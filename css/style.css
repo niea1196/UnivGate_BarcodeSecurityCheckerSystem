@@ -1,0 +1,302 @@
+:root {
+  --color-primary: #0b3d5c;       /* PSU Deep Blue */
+  --color-secondary: #1d5f8a;
+  --color-accent: #d99b00;
+  --color-text: #12263a;
+  --color-success: #23683f;
+  --color-error: #a8352a;
+  --font-heading: "Poppins", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(rgba(11, 61, 92, 0.85), rgba(18, 38, 58, 0.9)), url('../images/PSU.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+}
+
+/* PSU Gate Security Header  */
+.app-header {
+  text-align: center;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-header img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.app-header h1 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: white;
+}
+
+.app-header p {
+  font-size: 13px;
+  color: #e0e0e0;
+}
+
+/* Card Container */
+.container-card {
+  background: rgba(235, 240, 245, 0.92);
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 25px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.card-title-banner {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10px;
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Action Buttons */
+.btn-main {
+  display: block;
+  width: 100%;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 14px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(11, 61, 92, 0.3);
+  transition: background 0.2s, transform 0.1s;
+  text-align: center;
+}
+
+.btn-main:hover {
+  background-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+/* Camera Placeholder Box for Scan page */
+.camera-box {
+  background: white;
+  border: 2px dashed #b0c4de;
+  border-radius: 10px;
+  padding: 40px 20px;
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Data Tables matching VERIFY (2).jpg */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+th {
+  background-color: var(--color-primary);
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Utility Links for Prototype navigation */
+.nav-links {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-around;
+  font-size: 13px;
+}
+
+.nav-links a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Status Pill inside Scanner Card */
+.status-banner {
+  background: #ffffff;
+  color: var(--color-primary);
+  padding: 12px;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border: 2px solid #d0dbe5;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 30, 50, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 999;
+}
+
+/* This shows the pop-up when targeted via link (#modal-verified or #modal-denied) */
+.modal-overlay:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: rgba(245, 248, 252, 0.98);
+  width: 100%;
+  max-width: 360px;
+  padding: 30px 24px;
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--color-text);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.modal-icon {
+  font-size: 64px;
+  margin: 15px 0;
+  line-height: 1;
+}
+
+.status-verified {
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.status-denied {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.demo-triggers {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed #c5d1de;
+  font-size: 12px;
+  color: #555;
+}
+
+.demo-triggers a {
+  display: inline-block;
+  margin: 4px 6px 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.trigger-pass {
+  background: #e6f4ea;
+  color: var(--color-success);
+}
+
+.trigger-fail {
+  background: #fce8e6;
+  color: var(--color-error);
+}
+
+/* Status Badges */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-active, .badge-granted {
+  background: #e6f4ea;
+  color: var(--color-success);
+}
+
+.badge-suspended, .badge-mismatch {
+  background: #fef7e0;
+  color: #b06000;
+}
+
+.badge-inactive, .badge-denied {
+  background: #fce8e6;
+  color: var(--color-error);
+}
+
+/* Gate Selector Dropdown for Scanner & Dashboard */
+.gate-selector {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #b0c4de;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
