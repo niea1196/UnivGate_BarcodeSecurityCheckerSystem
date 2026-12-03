@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register User - PSU Gate Security</title>
+  <link rel="stylesheet" href="css/style.css?v=ios20261202">
+  <style>
+    .form-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: var(--font-body);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-header">
+    <img src="images/PSU-logo-vector.png" alt="PSU Logo">
+    <h1>Partido State University</h1>
+    <p>Goa, Camarines Sur</p>
+  </div>
+
+  <div class="container-card">
+    <div class="card-title-banner">Register New User</div>
+    
+    <form action="#" method="post" onsubmit="return false">
+      <!-- Mapped to "USER" table columns -->
+      <div class="form-group">
+        <label for="barcode">Student ID / Barcode *</label>
+        <input id="barcode" name="Barcode" type="text" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" required placeholder="e.g., 202410848">
+      </div>
+
+      <div class="form-group">
+        <label for="user_name">Full Name *</label>
+        <input id="user_name" name="User_Name" type="text" maxlength="120" required placeholder="e.g., Maria Santos">
+      </div>
+
+      <div class="form-group">
+        <label for="user_course">Course / Department *</label>
+        <input id="user_course" name="User_Course" type="text" maxlength="120" required placeholder="e.g., BS Information Technology">
+      </div>
+
+      <!-- Mapped to USER_CONTACT table -->
+      <div class="form-group">
+        <label for="contact_number">Primary Contact Number *</label>
+        <input id="contact_number" name="Contact_Number" type="tel" maxlength="20" required placeholder="e.g., 09171234567">
+      </div>
+
+      <div class="form-group">
+        <label for="user_status">Account Status *</label>
+        <select id="user_status" name="User_Status" required>
+          <option value="Active" selected>Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="Suspended">Suspended</option>
+        </select>
+      </div>
+
+      <button type="submit" disabled class="btn-main" style="margin-top: 15px;">Save User</button>
+      <a href="list.html" style="display: block; margin-top: 10px; color: #666; font-size: 13px; text-decoration: none;">Cancel / Back to Directory</a>
+    </form>
+
+    <div class="nav-links" style="margin-top: 20px;">
+      <a href="index.html">⬅ Home</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+  </div>
+
+<script type="module" src="app.js?v=ios20261202"></script>
+</body>
+</html>

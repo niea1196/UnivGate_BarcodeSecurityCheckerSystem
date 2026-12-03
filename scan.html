@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Entry - PSU Gate Security</title>
+  <link rel="stylesheet" href="css/style.css?v=rectfinal20261202">
+  <style id="scanner-layout-v3">
+    #reader.camera-box, #reader.camera-box.live {
+      position: relative !important; display: block !important;
+      width: 100% !important; max-width: 100% !important;
+      height: auto !important; min-height: 0 !important;
+      aspect-ratio: 16 / 9 !important; padding: 0 !important;
+      overflow: hidden !important; box-sizing: border-box !important;
+      border: 1px solid #b0c4de; border-radius: 10px; background: #111;
+      isolation: isolate;
+    }
+    #reader #camera-video, #reader.live #camera-video {
+      position: absolute !important; inset: 0 !important;
+      display: block !important; width: 100% !important; height: 100% !important;
+      max-width: 100% !important; max-height: 100% !important;
+      object-fit: cover !important; margin: 0 !important; padding: 0 !important;
+    }
+    #reader .barcode-guide { display: none; position: absolute; z-index: 2;
+      left: 6%; top: 35%; width: 88%; height: 30%; transform: none;
+      border: 2px solid #49e791; border-radius: 4px;
+      box-shadow: 0 0 0 100vmax #0007; pointer-events: none; }
+    #reader.live .barcode-guide { display: block; }
+    #reader.live .barcode-guide::after { content: ''; position: absolute;
+      top: 50%; left: 0; right: 0; height: 1px; background: #ff5555; }
+  </style>
+</head>
+<body>
+
+  <div class="app-header">
+    <img src="images/PSU-logo-vector.png" alt="PSU Logo">
+    <h1>Partido State University</h1>
+    <p>Goa, Camarines Sur</p>
+  </div>
+
+  <div class="container-card">
+    <!-- Active Gate Checkpoint Selector (Mapped to GATE_CHECKPOINT.GateID) -->
+    <select name="GateID" class="gate-selector" aria-label="Select Gate Checkpoint">
+      <option value="1" selected>Main Campus — Main Gate (Open)</option>
+      <option value="2">Main Campus — Back Gate (Open)</option>
+      <option value="3" disabled>North Campus — North Gate (Closed)</option>
+    </select>
+
+    <!-- Dynamic Status Indicator: Displays "SCAN" when idle, switches to "SCANNING..." during active read -->
+    <div class="status-banner" id="scan-status">SCAN</div>
+    
+    <label for="lens">Camera</label>
+    <select id="lens" class="gate-selector"><option value="environment">Rear camera</option><option value="user">Front camera</option></select>
+    <div class="camera-box" id="reader"><video id="camera-video" autoplay muted playsinline webkit-playsinline></video><div class="barcode-guide"></div></div>
+    <button id="focus" class="btn-main" type="button" disabled>Focus camera</button>
+    <div id="zoom-wrap" hidden><label for="zoom">Camera zoom</label><input id="zoom" type="range"></div>
+    <button id="camera" class="btn-main" type="button" disabled>Start camera</button>
+    <p class="scan-help">Allow camera access, then hold the entire ID barcode horizontally in view.</p>
+    <form id="manual"><label for="scan-input">Student number (manual entry)</label><input id="scan-input" type="text" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" required placeholder="9-digit student number"><button class="btn-main" disabled>Validate barcode</button></form><p id="result" role="status" aria-live="polite"></p>
+
+    <a href="dashboard.html" class="btn-main">VIEW GATE LOGS</a>
+
+    <div class="nav-links">
+      <a href="index.html">FRONT PAGE</a>
+    </div>
+
+    <!-- Static Prototype Triggers to preview both Pop-Up states without JS -->
+    
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script type="module" src="app.js?v=rectfinal20261202"></script>
+</body></html>
